@@ -7,6 +7,7 @@ from app.auth import get_current_user
 
 router = APIRouter(tags=["users"])
 
+
 @router.post("/accounts", response_model=schemas.AccountResponse)
 def create_account(
     account: schemas.AccountCreate,
@@ -24,13 +25,18 @@ def create_account(
 
     return new_account
 
+
 @router.get("/accounts", response_model=list[schemas.AccountResponse])
 def list_accounts(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user)
 ):
-    accounts = db.query(models.Account).filter(models.Account.user_id == current_user.id).all()
+    accounts = db.query(models.Account).filter(
+        models.Account.user_id == current_user.id
+    ).all()
+
     return accounts
+
 
 @router.get("/accounts/{account_id}", response_model=schemas.AccountResponse)
 def get_account(
@@ -48,9 +54,17 @@ def get_account(
 
     return account
 
+
 @router.delete("/accounts/{account_id}")
-def delete_account(account_id: int, db: Session = Depends(get_db)):
-    account = db.query(models.Account).filter(models.Account.id == account_id).first()
+def delete_account(
+    account_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
+):
+    account = db.query(models.Account).filter(
+        models.Account.id == account_id,
+        models.Account.user_id == current_user.id
+    ).first()
 
     if account is None:
         raise HTTPException(status_code=404, detail="Account not found")
