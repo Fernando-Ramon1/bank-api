@@ -12,6 +12,9 @@ A simple banking backend built with FastAPI that simulates basic financial opera
 * Transfer money between accounts
 * Transaction history tracking
 * Account deletion (only if balance is zero)
+* User authentication (JWT)
+* Password hashing (secure storage)
+* Authorization: users can only access their own accounts
 
 ---
 
@@ -25,6 +28,7 @@ app/
 ├── schemas.py     # Data validation (Pydantic)
 ├── users.py       # Account-related routes
 ├── money.py       # Financial operations
+├── auth.py        # User authentication
 ```
 
 ---
@@ -36,6 +40,8 @@ app/
 * SQLAlchemy
 * SQLite
 * Uvicorn
+* Passlib (password hashing)
+* Python-JOSE (JWT)
 
 ---
 
@@ -50,7 +56,7 @@ app/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Fernando-Ramon1/bank-api
 cd bank-api
 ```
 
@@ -98,23 +104,13 @@ http://127.0.0.1:8000/docs
 
 ---
 
-## 🔥 Example Requests
+### 🔐 Authentication
 
-### Create account
+This API uses JWT (JSON Web Tokens):
 
-```bash
-curl -X POST http://127.0.0.1:8000/accounts \
--H "Content-Type: application/json" \
--d '{"owner": "Fernando"}'
-```
-
-### Deposit
-
-```bash
-curl -X POST http://127.0.0.1:8000/deposit \
--H "Content-Type: application/json" \
--d '{"account_id": 1, "amount": 100}'
-```
+1. Create a user (`/auth/signup`)
+2. Login (`/auth/login`)
+3. Use the token in the **Authorize** button in Swagger
 
 ---
 
@@ -128,9 +124,6 @@ curl -X POST http://127.0.0.1:8000/deposit \
 
 ## 📈 Future Improvements
 
-* Authentication (JWT)
 * Concurrency handling (transactions/locking)
 * PostgreSQL support
 * Docker containerization
-
----

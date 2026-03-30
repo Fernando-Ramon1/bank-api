@@ -1,17 +1,20 @@
 # Bank API
 
-Uma API bancária simples construída com FastAPI que simula operações financeiras como criação de contas, depósitos, saques, transferências e histórico de transações.
+Uma API backend simples de banco desenvolvida com FastAPI que simula operações financeiras básicas, como criação de contas, depósitos, saques, transferências e histórico de transações.
 
 ---
 
 ## 🚀 Funcionalidades
 
-* Criar contas bancárias
-* Depositar dinheiro
-* Sacar dinheiro (com validação de saldo)
-* Transferir entre contas
-* Histórico de transações
-* Deletar conta (apenas com saldo zero)
+- Criação de contas bancárias  
+- Depósito de dinheiro  
+- Saque (com validação de saldo)  
+- Transferência entre contas  
+- Registro de histórico de transações  
+- Exclusão de conta (apenas se o saldo for zero)  
+- Autenticação de usuários (JWT)  
+- Hash de senha (armazenamento seguro)  
+- Autorização: usuários só podem acessar suas próprias contas  
 
 ---
 
@@ -19,38 +22,41 @@ Uma API bancária simples construída com FastAPI que simula operações finance
 
 ```
 app/
-├── main.py        # Entrada da aplicação
-├── database.py    # Configuração do banco (SQLite + SQLAlchemy)
-├── models.py      # Modelos do banco
+├── main.py        # Ponto de entrada da aplicação
+├── database.py    # Configuração do banco de dados (SQLite + SQLAlchemy)
+├── models.py      # Modelos do banco de dados
 ├── schemas.py     # Validação de dados (Pydantic)
-├── users.py       # Rotas de contas
+├── users.py       # Rotas relacionadas aos usuários
 ├── money.py       # Operações financeiras
+├── auth.py        # Autenticação de usuários
 ```
 
 ---
 
 ## 🛠️ Tecnologias
 
-* Python
-* FastAPI
-* SQLAlchemy
-* SQLite
-* Uvicorn
+- Python  
+- FastAPI  
+- SQLAlchemy  
+- SQLite  
+- Uvicorn  
+- Passlib (hash de senhas)  
+- Python-JOSE (JWT)  
 
 ---
 
 ## 📦 Requisitos
 
-* Python 3.10+
+- Python 3.10 ou superior  
 
 ---
 
-## ▶️ Como rodar o projeto
+## ▶️ Executando o projeto
 
 ### 1. Clonar o repositório
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/Fernando-Ramon1/bank-api
 cd bank-api
 ```
 
@@ -60,7 +66,7 @@ cd bank-api
 python -m venv venv
 ```
 
-### 3. Ativar ambiente virtual
+### 3. Ativar o ambiente virtual
 
 **Windows:**
 
@@ -90,7 +96,7 @@ uvicorn app.main:app --reload
 
 ## 📚 Documentação da API
 
-Swagger:
+Swagger UI:
 
 ```
 http://127.0.0.1:8000/docs
@@ -98,39 +104,26 @@ http://127.0.0.1:8000/docs
 
 ---
 
-## 🔥 Exemplos de uso
+## 🔐 Autenticação
 
-### Criar conta
+Esta API utiliza JWT (JSON Web Tokens):
 
-```bash
-curl -X POST http://127.0.0.1:8000/accounts \
--H "Content-Type: application/json" \
--d '{"owner": "Fernando"}'
-```
-
-### Depositar
-
-```bash
-curl -X POST http://127.0.0.1:8000/deposit \
--H "Content-Type: application/json" \
--d '{"account_id": 1, "amount": 100}'
-```
+1. Criar um usuário (`/auth/signup`)  
+2. Fazer login (`/auth/login`)  
+3. Utilizar o token no botão **Authorize** do Swagger  
 
 ---
 
 ## 📌 Observações
 
-* Os dados são armazenados localmente em SQLite (`bank.db`)
-* IDs são gerados automaticamente
-* Transações são registradas para histórico
+- Os dados são armazenados localmente usando SQLite (`bank.db`)  
+- Os IDs são gerados automaticamente pelo banco de dados  
+- Todas as transações são registradas para auditoria  
 
 ---
 
-## 📈 Melhorias futuras
+## 📈 Melhorias Futuras
 
-* Autenticação (JWT)
-* Controle de concorrência
-* Suporte a PostgreSQL
-* Docker
-
----
+- Controle de concorrência (transações/locking)  
+- Suporte a PostgreSQL  
+- Containerização com Docker  
